@@ -1,0 +1,41 @@
+channel_id,configured_channel_name,handle,sample_group,raw_uploads,eligible_uploads,sampled_uploads,included_in_analysis,exclusion_reason
+UCX6OQ3DkcsbYNE6H8uQQuVA,MrBeast,@MrBeast,Entertainment,186,41,41,True,
+UCnmGIkw-KdI0W5siakKPKog,Ryan Trahan,@ryan,Entertainment,154,82,60,True,
+UCRijo3ddMTht_IHyNSNXpNQ,Dude Perfect,@DudePerfect,Entertainment,175,36,36,True,
+UC4PooiX37Pld1T8J5SYT-SQ,Good Mythical Morning,@GoodMythicalMorning,Entertainment,888,476,60,True,
+UCpi8TJfiA4lKGkaXs__YdBA,The Try Guys,@tryguys,Entertainment,540,137,60,True,
+UCBJycsmduvYEL83R_U4JriQ,Marques Brownlee,@mkbhd,Technology,171,102,60,True,
+UCXuqSBlHAE6Xw-yeJA0Tunw,Linus Tech Tips,@LinusTechTips,Technology,713,497,60,True,
+UCMiJRAwDNSNzuYeN2uWa0pA,Mrwhosetheboss,@Mrwhosetheboss,Technology,207,98,60,True,
+UCVYamHliCI9rw1tHR1xbkfw,Dave2D,@Dave2D,Technology,74,63,60,True,
+UCXGgrKt94gR6lmN4aN3mYTg,Austin Evans,@austinevans,Technology,639,192,60,True,
+UCHnyfMqiRRG1u-2MsSQLbXA,Veritasium,@veritasium,Science_Education,126,56,56,True,
+UCY1kMZp36IQSyNx_9h4mpCg,Mark Rober,@MarkRober,Science_Education,97,15,0,False,Fewer than 20 eligible videos
+UCsXVk37bltHxD1rDPwtNM8Q,Kurzgesagt – In a Nutshell,@kurzgesagt,Science_Education,141,44,44,True,
+UC415bOPUcGSamy543abLmRA,Cleo Abram,@CleoAbram,Science_Education,385,22,22,True,
+UC6107grRI4m0o2-emgoDnAA,SmarterEveryDay,@smartereveryday,Science_Education,15,14,0,False,Fewer than 20 eligible videos
+UC9RM-iSvTu1uPJb8X5yp3EQ,Wendover Productions,@Wendoverproductions,Business_Explainer,52,45,45,True,
+UCuCkxoKLYO_EQ2GeFtbM_bw,Half as Interesting,@halfasinteresting,Business_Explainer,101,90,60,True,
+UCQMyhrt92_8XM0KgZH6VnRg,Company Man,@companyman114,Business_Explainer,106,93,60,True,
+UCbzVRTkX3bzNZuBd9In4XyA,Modern MBA,@ModernMBA,Business_Explainer,36,30,30,True,
+UCkCGANrihzExmu9QiqZpPlQ,How Money Works,@HowMoneyWorks,Business_Explainer,103,89,60,True,
+UChBEbMKI1eCcejTtmI32UEw,Joshua Weissman,@JoshuaWeissman,Food,157,51,51,True,
+UCJHA_jMfCvEnv-3kRjTCQXw,Binging with Babish,@bingingwithbabish,Food,321,85,60,True,
+UC9_p50tH3WmMslWRWKnM7dQ,Adam Ragusea,@aragusea,Food,120,101,60,True,
+UCXGR70CkW_pXb8n52LzCCRw,Mythical Kitchen,@mythicalkitchen,Food,690,176,60,True,
+UCfyehHM_eo4g5JUyWmms2LA,Sorted Food,@SortedFood,Food,662,308,60,True,
+UCsvn_Po0SmunchJYOWpOxMg,videogamedunkey,@videogamedunkey,Gaming,142,119,60,True,
+UC4rqhyiTs7XyuODcECvuiiQ,Scott The Woz,@ScottTheWoz,Gaming,13,12,0,False,Fewer than 20 eligible videos
+UClyGlKOhDUooPJFy4v_mqPg,DougDoug,@DougDoug,Gaming,34,30,30,True,
+UCqJ-Xo29CKyLTjn6z2XwYAw,Game Maker's Toolkit,@GMTK,Gaming,28,22,22,True,
+UCZ7AeeVbyslLM_8-nVy2B8Q,Skill Up,@skillup,Gaming,278,243,60,True,
+UCpa-Zb0ZcQjTCPP1Dx_1M8Q,LegalEagle,@LegalEagle,Commentary_Analysis,457,243,60,True,
+UCmGSJVG3mCRXVOP4yZrU1Dw,Johnny Harris,@johnnyharris,Commentary_Analysis,153,48,48,True,
+UCFQMnBA3CS502aghlcr0_aw,Coffeezilla,@Coffeezilla,Commentary_Analysis,16,16,0,False,Fewer than 20 eligible videos
+UCTSRIY3GLFYIpkR2QwyeklA,Drew Gooden,@drewisgooden,Commentary_Analysis,18,15,0,False,Fewer than 20 eligible videos
+UCSUf5_EPEfl4zlBKZHkZdmw,Danny Gonzalez,@Danny-Gonzalez,Commentary_Analysis,13,10,0,False,Fewer than 20 eligible videos
+UCCYX4s1DCn51Hpf1peHS30Q,Cinema Therapy,@CinemaTherapyShow,Creative_Media,227,123,60,True,
+UCSpFnDQr88xCZ80N-X7t0nQ,Corridor Crew,@CorridorCrew,Creative_Media,407,151,60,True,
+UC4QZ_LsYcvcq7qOsOhpAX4A,ColdFusion,@ColdFusion,Creative_Media,77,59,59,True,
+UCF1fG3gT44nGTPU2sVLoFWg,Patrick (H) Willems,@patrickhwillems,Creative_Media,98,25,25,True,
+UCUyvQV2JsICeLZP4c_h40kA,Thomas Flight,@thomasflight,Creative_Media,27,21,21,True,

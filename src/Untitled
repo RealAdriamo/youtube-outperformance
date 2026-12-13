@@ -1,0 +1,182 @@
+
+from pathlib import Path
+import argparse
+import os
+from datetime import datetime, timezone
+
+import pandas as pd
+from dotenv import load_dotenv
+import isodate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Collect fresh YouTube videos for independent evaluation."
+    )
+    parser.add_argument("mode", choices=["fresh"])
+    parser.parse_args()
+
+    load_dotenv(ROOT / ".env")
+    key = os.environ.get("YOUTUBE_API_KEY")
+
+    if not key:
+        raise SystemExit("Set YOUTUBE_API_KEY in .env first.")
+
+    from googleapiclient.discovery import build
+
+    api = build(
+        "youtube",
+        "v3",
+        developerKey=key,
+        cache_discovery=False
+    )
+
+    stamp = datetime.now(timezone.utc)
+
+    original = pd.read_csv(
+        ROOT / "data/processed/videos_eligible.csv"
+    )
+
+    cut = pd.Timestamp("2026-09-10T16:39:18Z")
+
+    channels = (
+        original
+        .drop_duplicates("channel_id")
+        .set_index("channel_id")
+    )
+
+    ids = []
+
+    # Collect video IDs published after the original dataset cutoff.
+    for cid in channels.index:
+        token = None
+        playlist = "UU" + cid[2:]
+
+        while True:
+            response = api.playlistItems().list(
+                part="contentDetails",
+                playlistId=playlist,
+                maxResults=50,
+                pageToken=token
+            ).execute()
+
+            items = response.get("items", [])
+            dates = []
+
+            for item in items:
+                content = item["contentDetails"]
+
+                published = pd.to_datetime(
+                    content.get("videoPublishedAt"),
+                    utc=True
+                )
+
+                if pd.notna(published):
+                    dates.append(published)
+
+                    if published > cut:
+                        ids.append(content["videoId"])
+
+            token = response.get("nextPageToken")
+
+            if not token or (dates and min(dates) < cut):
+                break
+
+    # Remove duplicate video IDs.
+    ids = list(dict.fromkeys(ids))
+
+    print(f"Found {len(ids)} new video IDs.")
+
+    rows = []
+
+    # Retrieve video metadata and statistics in batches of 50.
+    for i in range(0, len(ids), 50):
+        response = api.videos().list(
+            part="snippet,statistics,contentDetails,status",
+            id=",".join(ids[i:i + 50])
+        ).execute()
+
+        for item in response.get("items", []):
+            vid = item["id"]
+            s = item["snippet"]
+            st = item.get("statistics", {})
+            c = item["contentDetails"]
+
+            pub = pd.to_datetime(s["publishedAt"], utc=True)
+
+            age = (
+                pd.Timestamp(stamp) - pub
+            ).total_seconds() / 86400
+
+            duration = isodate.parse_duration(
+                c["duration"]
+            ).total_seconds()
+
+            cid = s["channelId"]
+            views = int(st.get("viewCount", 0))
+
+            # Apply the original eligibility requirements.
+            if not (
+                cid in channels.index
+                and pub > cut
+                and 90 <= age <= 730
+                and duration >= 180
+                and views > 0
+            ):
+                continue
+
+            ch = channels.loc[cid]
+
+            rows.append({
+                "video_id": vid,
+                "channel_id": cid,
+                "channel_title": s["channelTitle"],
+                "title": s["title"],
+                "description": s.get("description", ""),
+                "published_at": pub.isoformat(),
+                "duration": c["duration"],
+                "duration_seconds": duration,
+                "duration_minutes": duration / 60,
+                "video_age_days": age,
+                "view_count": views,
+                "like_count": st.get("likeCount"),
+                "comment_count": st.get("commentCount"),
+                "category_id": s.get("categoryId"),
+                "tags": s.get("tags", []),
+                "privacy_status": item.get(
+                    "status", {}
+                ).get("privacyStatus"),
+                "sample_group": ch.sample_group,
+                "configured_channel_name": ch.configured_channel_name,
+                "source_handle": ch.source_handle
+            })
+
+        print(
+            f"Processed {min(i + 50, len(ids))}/{len(ids)} IDs",
+            flush=True
+        )
+
+    if not rows:
+        raise SystemExit(
+            "No eligible new videos yet. "
+            "New uploads must reach 90 days of age."
+        )
+
+    # Save fresh data separately from the original dataset.
+    out = ROOT / "data/fresh"
+    out.mkdir(parents=True, exist_ok=True)
+
+    file = out / f"eligible_{stamp:%Y%m%d_%H%M%S}.csv"
+
+    df = pd.DataFrame(rows).drop_duplicates("video_id")
+    df.to_csv(file, index=False)
+
+    print(f"Fresh CSV: {file}")
+    print(f"Snapshot timestamp: {stamp.isoformat()}")
+    print(f"Rows: {len(df)}")
+
+
+if __name__ == "__main__":
+    main()

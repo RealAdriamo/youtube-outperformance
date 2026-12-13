@@ -1,0 +1,19 @@
+{
+  "snapshot": "2026-09-10",
+  "sample_rows": 1730,
+  "eligible_rows": 3998,
+  "channels": 34,
+  "train_sample": 1089,
+  "validation": 289,
+  "test": 352,
+  "train_expanded": 2671,
+  "refit_expanded": 3308,
+  "strict_winner": "Validation top-3 ensemble",
+  "strict_interval_coverage": 0.7954545454545454,
+  "strict_interval_log2_halfwidth": 1.0179793644508381,
+  "paired_mae_gain": 0.07126703996218998,
+  "paired_gain_cluster_bootstrap_95": [
+    0.031254339875674574,
+    0.10692629223700044
+  ]
+}
